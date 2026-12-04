@@ -10,6 +10,8 @@ It's a static site with no build step and no framework, so it deploys to Vercel 
 index.html            Single-page site: Home, About Diane, Services (Waxing, Vajacials, Facials,
                       Hyperpigmentation, Men's Waxing), Packages, Portfolio, Skin Journal,
                       Financing, Reviews, FAQ, Contact
+book.html             Booking portal: service → calendar → time → details → review & pay
+booking.js            Booking portal logic (reads services.js)
 privacy.html          Privacy & Terms (DRAFT: needs owner approval before production)
 services.js           ★ The single editable catalog: prices, durations, deposits, links, promos
 app.js                Renders the catalog, search/filters, table, portfolio, nav, review mode
@@ -28,6 +30,23 @@ Everything lives in **`services.js`**:
 - **Run a promotion:** add a service with `endsOn: "YYYY-MM-DD"`. It hides itself automatically after that date.
 - **Portfolio:** add `{ src, alt, caption, consent: true }` entries. Only images with written client consent. The "coming soon" panel shows while the list is empty.
 - **Wordmark:** the text logo in `index.html` (marked with a comment) can be swapped for an `<img>`. The rose-and-bow logo is at `assets/logo-badge.webp`.
+
+## Booking portal (`book.html`)
+
+Every "Book" button on the site opens the on-site portal. Card buttons deep-link to their service (`book.html?service=dermaplane-pro`), and the brightening plan passes its areas (`&areas=0,2&pkg=three`).
+
+**How it works now ("request" mode):** the client picks a service and options/add-ons, chooses an open day and time, enters their details and a payment preference, then taps **Send request by text** (or email). Their phone opens a pre-written message to Diane, who confirms the time. Nothing is booked, stored or charged by the website, and the page never claims an appointment is confirmed.
+
+**Edit in `services.js` → `bookingPortal`:**
+- `hours`: weekly studio hours (**currently placeholders: Tue–Fri 10–6, Sat 9–3**)
+- `slotStep`, `leadHours`, `daysAhead`, `closedDates`
+- `minutes` on each service sets the slot length (some are placeholders; see the review flags)
+- `payment`: `payAtVisit`, `cherry`, `onlineDeposits`
+
+**Making it fully live later:**
+1. **Real availability:** sync to Diane's calendar (GlossGenius has no public API, so the options are Google Calendar free/busy via a Vercel serverless function, or moving booking to a provider with an API such as Square Appointments, Acuity or Cal.com). Replace `slotsFor()` in `booking.js` with a fetch to that endpoint.
+2. **Deposits/payments:** create a Stripe Checkout (or Square) session from a Vercel function, set `payment.onlineDeposits: true` and `payment.checkoutUrl`, and send the client there from step 4. Never collect card numbers in this site's own fields.
+3. **Confirmations:** write the booking server-side, then send the confirmation email/SMS (e.g. Resend + Twilio) only after the slot is actually reserved.
 
 ## Owner review mode
 

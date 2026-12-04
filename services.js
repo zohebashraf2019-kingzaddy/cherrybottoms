@@ -27,6 +27,7 @@ window.CB = {
     sms: "sms:+17754624291?body=LINK",
     email: "cherrybbsculpting@gmail.com",
     booking: "https://cherrybaesthetic.glossgenius.com/",
+    portal: "book.html",
     financing: "https://pay.withcherry.com/cherrybottoms-aesthetics",
     instagram: "https://www.instagram.com/cherrybottoms_aesthetics/",
     facebook: "https://www.facebook.com/cherrybottomsbodysculpting/",
@@ -47,6 +48,7 @@ window.CB = {
   services: [
     {
       id: "new-brazilian",
+      minutes: 40,
       name: "New Brazilian Wax Client",
       categories: ["waxing", "mens-waxing"],
       priceFrom: 60,
@@ -66,6 +68,7 @@ window.CB = {
     },
     {
       id: "bring-your-bestie",
+      minutes: 90,
       name: "Bring Your Bestie",
       categories: ["waxing"],
       priceFrom: 100,
@@ -76,12 +79,14 @@ window.CB = {
       description: "Brazilian waxing for you and a friend, with a soothing mask included.",
       status: "needs-confirmation",
       flags: [
+        "Booking portal uses 90 min as a placeholder for two guests. Confirm.",
         "From the Waxing Promo graphic only. Confirm terms, duration and whether it is still offered.",
         "No separate GlossGenius listing was supplied. Confirm how clients book it."
       ]
     },
     {
       id: "vajacial",
+      minutes: 60,
       name: "Vajacial",
       categories: ["vajacials"],
       priceFrom: null,
@@ -91,10 +96,12 @@ window.CB = {
       options: [],
       description: "An intimate-area skincare treatment. Ask Diane which option suits your skin goals.",
       status: "needs-confirmation",
-      flags: ["Listed in the Instagram bio, but no price, duration or description was supplied. Add them before launch."]
+      flags: [
+        "Booking portal uses 60 min as a placeholder. Confirm.","Listed in the Instagram bio, but no price, duration or description was supplied. Add them before launch."]
     },
     {
       id: "dermaplane-pro",
+      minutes: 45,
       name: "Dermaplane Pro Facial",
       categories: ["facials"],
       priceFrom: 79,
@@ -111,6 +118,7 @@ window.CB = {
     },
     {
       id: "happy-hydration-peel",
+      minutes: 15,
       name: "Happy Hydration Peel (add-on)",
       categories: ["facials"],
       priceFrom: 40,
@@ -120,10 +128,12 @@ window.CB = {
       options: [],
       description: "Professional peel pads with lactic, salicylic and mandelic acids, a brightening complex, retinol, aloe and green tea. Cleanse, exfoliate, hydrate.",
       status: "needs-confirmation",
-      flags: ["$20 promo (normally $40) ended November 30. Showing the regular $40. Verify the current price."]
+      flags: [
+        "Booking portal adds 15 min for the peel add-on as a placeholder. Confirm.","$20 promo (normally $40) ended November 30. Showing the regular $40. Verify the current price."]
     },
     {
       id: "skincare-consult",
+      minutes: 15,
       name: "Skincare Consult",
       categories: ["facials", "hyperpigmentation"],
       priceFrom: 20,
@@ -137,6 +147,7 @@ window.CB = {
     },
     {
       id: "hyperpigmentation",
+      minutes: 30,
       name: "Hyperpigmentation Lightening",
       categories: ["hyperpigmentation"],
       priceFrom: 95,
@@ -146,9 +157,44 @@ window.CB = {
       options: [],
       description: "Single sessions or 3-session packages for the same area. Choose 4 or more areas for 15% off the total. Build your plan and see an estimate in the Packages section.",
       status: "active",
-      flags: ["No session duration supplied. Add it if known."]
+      flags: [
+        "Booking portal uses 30 min per session (from the archived 30+ min listing). Confirm.","No session duration supplied. Add it if known."]
     }
   ],
+
+  /*
+   * On-site booking portal (book.html).
+   * mode "request": clients pick a service, date and time, then SEND a request to Diane
+   * by text or email. Nothing is booked or charged until Diane confirms.
+   * Hours below are PLACEHOLDERS. Replace them with Diane's real schedule.
+   */
+  bookingPortal: {
+    mode: "request",
+    hours: {               // 0 = Sunday ... 6 = Saturday; null = closed. 24h "HH:MM".
+      0: null,
+      1: null,
+      2: ["10:00", "18:00"],
+      3: ["10:00", "18:00"],
+      4: ["10:00", "18:00"],
+      5: ["10:00", "18:00"],
+      6: ["09:00", "15:00"]
+    },
+    slotStep: 30,          // minutes between start times
+    leadHours: 12,         // earliest bookable time from now
+    daysAhead: 60,         // how far ahead the calendar opens
+    closedDates: [],       // e.g. ["2026-12-25", "2027-01-01"]
+    addOns: ["happy-hydration-peel"],   // offered with facials
+    payment: {
+      onlineDeposits: false,   // switch on once Stripe/Square checkout is connected
+      payAtVisit: true,
+      cherry: true
+    },
+    flags: [
+      "Business hours are PLACEHOLDERS (Tue–Fri 10–6, Sat 9–3). Replace with Diane's real schedule.",
+      "Times are requests only. Live availability needs a calendar sync (GlossGenius, Google Calendar or a booking backend).",
+      "Online deposits are off until a payment provider (Stripe or Square) is connected."
+    ]
+  },
 
   /* Single session / 3 sessions for the same area (save 10%). From the price-list graphic. */
   hyperpigmentation: {

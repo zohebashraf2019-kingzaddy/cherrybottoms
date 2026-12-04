@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Book an Appointment | CherryBottoms Aesthetics, Reno NV</title>
+  <meta name="description" content="Request your Brazilian wax, vajacial, dermaplane facial or hyperpigmentation appointment with Diane at CherryBottoms Aesthetics in Midtown Reno.">
+  <meta name="theme-color" content="#731C35">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="book-page">
+<a class="skip" href="#portal">Skip to booking</a>
+
+<header class="site-header">
+  <a class="wordmark" href="index.html" aria-label="CherryBottoms Aesthetics home">
+    <span class="wm-main">CherryBottoms</span><span class="wm-sub">Aesthetics</span>
+  </a>
+  <a class="btn btn-ghost btn-sm" href="index.html">Back to site</a>
+</header>
+
+<main id="portal" class="portal">
+  <div class="portal-head">
+    <p class="eyebrow">Book with Diane</p>
+    <h1>Reserve your appointment</h1>
+    <p class="muted">Pick your treatment and a time that suits you. Diane personally confirms every appointment, usually by text.</p>
+  </div>
+
+  <ol class="steps" aria-label="Booking steps">
+    <li data-step="1" aria-current="step"><span>1</span>Service</li>
+    <li data-step="2"><span>2</span>Date &amp; time</li>
+    <li data-step="3"><span>3</span>Your details</li>
+    <li data-step="4"><span>4</span>Review &amp; pay</li>
+  </ol>
+
+  <div class="portal-body">
+    <div class="portal-main">
+
+      <!-- STEP 1: SERVICE -->
+      <section class="step-panel" data-panel="1" aria-labelledby="s1-title">
+        <h2 id="s1-title" class="step-title">Choose your treatment</h2>
+        <div class="svc-filter" id="svc-filter" role="group" aria-label="Filter treatments"></div>
+        <div id="svc-list" class="svc-list" role="radiogroup" aria-labelledby="s1-title"></div>
+        <div id="svc-options" class="svc-options" hidden></div>
+        <div class="step-nav">
+          <span></span>
+          <button type="button" class="btn" data-next="2" disabled>Choose a date</button>
+        </div>
+      </section>
+
+      <!-- STEP 2: DATE & TIME -->
+      <section class="step-panel" data-panel="2" aria-labelledby="s2-title" hidden>
+        <h2 id="s2-title" class="step-title">Pick a date &amp; time</h2>
+        <div class="cal-wrap">
+          <div class="calendar" id="calendar">
+            <div class="cal-head">
+              <button type="button" class="cal-nav" id="cal-prev" aria-label="Previous month">‹</button>
+              <h3 id="cal-month" aria-live="polite"></h3>
+              <button type="button" class="cal-nav" id="cal-next" aria-label="Next month">›</button>
+            </div>
+            <div class="cal-dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+            <div class="cal-grid" id="cal-grid" role="grid" aria-labelledby="cal-month"></div>
+            <p class="cal-legend small muted"><span class="dot open"></span> Open <span class="dot closed"></span> Closed</p>
+          </div>
+          <div class="slots">
+            <h3 id="slots-title">Select a day</h3>
+            <div id="slot-list" class="slot-list" role="radiogroup" aria-labelledby="slots-title"></div>
+            <p class="small muted slots-note">Times reflect Diane's studio hours. She'll confirm your exact time.</p>
+          </div>
+        </div>
+        <div class="step-nav">
+          <button type="button" class="btn btn-ghost" data-prev="1">Back</button>
+          <button type="button" class="btn" data-next="3" disabled>Your details</button>
+        </div>
+      </section>
+
+      <!-- STEP 3: DETAILS -->
+      <section class="step-panel" data-panel="3" aria-labelledby="s3-title" hidden>
+        <h2 id="s3-title" class="step-title">Your details</h2>
+        <form id="details" class="details-form" novalidate>
+          <div class="field-row">
+            <div class="field"><label for="d-first">First name *</label><input id="d-first" autocomplete="given-name" required></div>
+            <div class="field"><label for="d-last">Last name *</label><input id="d-last" autocomplete="family-name" required></div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="d-phone">Mobile number *</label><input id="d-phone" type="tel" inputmode="tel" autocomplete="tel" required></div>
+            <div class="field"><label for="d-email">Email</label><input id="d-email" type="email" autocomplete="email"></div>
+          </div>
+          <fieldset class="field">
+            <legend>Have you visited before?</legend>
+            <div class="radio-row">
+              <label class="check"><input type="radio" name="visit" value="New client" checked> First visit</label>
+              <label class="check"><input type="radio" name="visit" value="Returning client"> Returning client</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="d-notes">Anything Diane should know? <span class="muted">(optional)</span></label>
+            <textarea id="d-notes" rows="3" maxlength="500" placeholder="e.g. first-time Brazilian, prefer a quiet appointment, running 5 minutes late is likely…"></textarea>
+            <p class="small muted">Please don't share medical history here. Diane will go over anything she needs at your visit.</p>
+          </div>
+          <div id="d-errors" class="form-errors" role="alert" hidden></div>
+        </form>
+        <div class="step-nav">
+          <button type="button" class="btn btn-ghost" data-prev="2">Back</button>
+          <button type="button" class="btn" data-next="4">Review &amp; pay</button>
+        </div>
+      </section>
+
+      <!-- STEP 4: REVIEW & PAY -->
+      <section class="step-panel" data-panel="4" aria-labelledby="s4-title" hidden>
+        <h2 id="s4-title" class="step-title">Review &amp; payment</h2>
+        <div id="review" class="review"></div>
+
+        <fieldset class="pay-options">
+          <legend>How would you like to pay?</legend>
+          <div id="pay-list"></div>
+        </fieldset>
+
+        <label class="check agree"><input type="checkbox" id="agree"> I understand this is a request. My appointment is confirmed once Diane replies, and deposits, cancellation terms and final pricing are confirmed by her.</label>
+        <div id="r-errors" class="form-errors" role="alert" hidden></div>
+
+        <div class="step-nav send-row">
+          <button type="button" class="btn btn-ghost" data-prev="3">Back</button>
+          <div class="send-btns">
+            <button type="button" class="btn" data-send="sms">Send request by text</button>
+            <button type="button" class="btn btn-ghost" data-send="email">Send by email</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- DONE -->
+      <section class="step-panel done" data-panel="5" aria-labelledby="s5-title" hidden tabindex="-1">
+        <div class="done-mark" aria-hidden="true"></div>
+        <h2 id="s5-title">Almost there: press send</h2>
+        <p id="done-msg">Your request is written out in your messages app. Press <strong>send</strong> so it reaches Diane. She'll reply to confirm your time.</p>
+        <p class="muted small">Didn't open? Text <a data-link="phone" href="tel:+17754624291">775-462-4291</a> or email <a data-link="email" href="mailto:cherrybbsculpting@gmail.com">cherrybbsculpting@gmail.com</a> with the details below.</p>
+        <pre id="done-copy" class="done-copy"></pre>
+        <div class="cta-row center">
+          <button type="button" class="btn btn-ghost" id="copy-btn">Copy details</button>
+          <a class="btn" href="index.html">Back to the site</a>
+        </div>
+      </section>
+    </div>
+
+    <!-- SUMMARY -->
+    <aside class="portal-summary" aria-labelledby="sum-title">
+      <p class="eyebrow">Your appointment</p>
+      <h3 id="sum-title">Summary</h3>
+      <dl id="summary" class="summary-list"></dl>
+      <div class="summary-total"><span>Estimated total</span><strong id="sum-total">—</strong></div>
+      <p class="small fine">Final price is confirmed by Diane. Prefer instant booking? <a data-link="booking" href="https://cherrybaesthetic.glossgenius.com/" target="_blank" rel="noopener">Book on GlossGenius ↗</a></p>
+    </aside>
+  </div>
+</main>
+
+<footer class="site-footer" style="padding-bottom:56px">
+  <p class="small">CherryBottoms Aesthetics · <span data-text="address">1855 Plumas St #5, Reno, NV</span> · <a data-link="phone" href="tel:+17754624291">775-462-4291</a></p>
+  <p class="small"><a href="privacy.html">Privacy &amp; Terms</a></p>
+</footer>
+
+<script src="services.js"></script>
+<script src="booking.js"></script>
+</body>
+</html>

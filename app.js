@@ -26,7 +26,7 @@
   var live = CB.services.filter(function (s) { return s.status !== "archived"; });
 
   /* Bind links and text from the catalog so they are edited in one place */
-  var linkMap = { booking: B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook,
+  var linkMap = { booking: B.booking, portal: B.portal || B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook,
     reviews: B.reviews, maps: B.maps, press: B.press, phone: B.phoneHref, sms: B.sms, email: "mailto:" + B.email };
   $$("[data-link]").forEach(function (a) { var u = linkMap[a.dataset.link]; if (u) a.href = u; });
   $$("[data-text]").forEach(function (el) { var t = B[el.dataset.text]; if (t) el.textContent = t; });
@@ -72,7 +72,7 @@
       '<div class="price">' + esc(s.priceLabel) + "</div>" +
       '<div class="meta">' + meta.join("") + "</div>" +
       opts + "<p>" + esc(s.description) + "</p>" + note + flags +
-      '<a class="btn btn-sm" href="' + esc(B.booking) + '" target="_blank" rel="noopener">Book on GlossGenius<span class="sr"> (' + esc(s.name) + ")</span></a>" +
+      '<a class="btn btn-sm" href="' + esc((B.portal || B.booking) + "?service=" + encodeURIComponent(s.id)) + '">Book this<span class="sr"> (' + esc(s.name) + ")</span></a>" +
       "</article>";
   }
 
@@ -151,6 +151,8 @@
     }
     $("#plan-list").innerHTML = n ? rows.join("") : '<p class="plan-empty">Tap an area to start your plan.</p>';
     $("#plan-total").textContent = money(sub - disc);
+    var pb = $("#plan-book");
+    if (pb) pb.href = (B.portal || "book.html") + "?service=hyperpigmentation" + (n ? "&areas=" + ids.join(",") : "") + (key === "three" ? "&pkg=three" : "");
 
     var prog = $("#plan-progress");
     if (!n) prog.innerHTML = '<p class="small">Choose ' + min + ' or more areas and save ' + Math.round(hp.multiAreaDiscount * 100) + '% on your total.</p>';
@@ -218,6 +220,7 @@
   if (reviewMode) {
     var items = [];
     (B.flags || []).forEach(function (f) { items.push("<li><strong>Business:</strong> " + esc(f) + "</li>"); });
+    ((CB.bookingPortal || {}).flags || []).forEach(function (f) { items.push("<li><strong>Booking portal:</strong> " + esc(f) + "</li>"); });
     (hp.flags || []).forEach(function (f) { items.push("<li><strong>Brightening plan:</strong> " + esc(f) + "</li>"); });
     CB.services.forEach(function (s) { (s.flags || []).forEach(function (f) { items.push("<li><strong>" + esc(s.name) + ":</strong> " + esc(f) + "</li>"); }); });
     var arch = (CB.archive || []).map(function (a) {
