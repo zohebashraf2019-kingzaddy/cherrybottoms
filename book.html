@@ -26,11 +26,11 @@
   <div class="portal-head">
     <p class="eyebrow">Book with Diane</p>
     <h1>Reserve your appointment</h1>
-    <p class="muted">Pick your treatment and a time that suits you. Diane personally confirms every appointment, usually by text.</p>
+    <p class="muted">Pick your treatments and a time that suits you. Diane personally confirms every appointment, usually by text.</p>
   </div>
 
   <ol class="steps" aria-label="Booking steps">
-    <li data-step="1" aria-current="step"><span>1</span>Service</li>
+    <li data-step="1" aria-current="step"><span>1</span>Services</li>
     <li data-step="2"><span>2</span>Date &amp; time</li>
     <li data-step="3"><span>3</span>Your details</li>
     <li data-step="4"><span>4</span>Review &amp; pay</li>
@@ -41,9 +41,11 @@
 
       <!-- STEP 1: SERVICE -->
       <section class="step-panel" data-panel="1" aria-labelledby="s1-title">
-        <h2 id="s1-title" class="step-title">Choose your treatment</h2>
+        <h2 id="s1-title" class="step-title">Choose your treatments</h2>
+        <p class="muted step-lede">Add one or more. Diane books them back to back in a single appointment.</p>
         <div class="svc-filter" id="svc-filter" role="group" aria-label="Filter treatments"></div>
-        <div id="svc-list" class="svc-list" role="radiogroup" aria-labelledby="s1-title"></div>
+        <div id="svc-list" class="svc-list" role="group" aria-labelledby="s1-title"></div>
+        <p id="svc-live" class="sr" aria-live="polite"></p>
         <div id="svc-options" class="svc-options" hidden></div>
         <div class="step-nav">
           <span></span>

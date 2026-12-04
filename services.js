@@ -155,7 +155,7 @@ window.CB = {
       duration: null,
       deposit: null,
       options: [],
-      description: "Single sessions or 3-session packages for the same area. Choose 4 or more areas for 15% off the total. Build your plan and see an estimate in the Packages section.",
+      description: "Single sessions or 3-session packages for the same area. Choose 4 or more areas for 15% off the total..",
       status: "active",
       flags: [
         "Booking portal uses 30 min per session (from the archived 30+ min listing). Confirm.","No session duration supplied. Add it if known."]
