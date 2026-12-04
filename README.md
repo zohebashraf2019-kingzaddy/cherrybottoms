@@ -1,0 +1,72 @@
+# CherryBottoms Aesthetics website
+
+A luxury boutique site for **CherryBottoms Aesthetics**, Diane Dowdle's woman- and Latin-owned intimate spa in Midtown Reno, NV. Built by Nexora Digital.
+
+It's a static site with no build step and no framework, so it deploys to Vercel as-is.
+
+## Structure
+
+```
+index.html            Single-page site: Home, About Diane, Services (Waxing, Vajacials, Facials,
+                      Hyperpigmentation, Men's Waxing), Packages, Portfolio, Skin Journal,
+                      Financing, Reviews, FAQ, Contact
+privacy.html          Privacy & Terms (DRAFT: needs owner approval before production)
+services.js           ★ The single editable catalog: prices, durations, deposits, links, promos
+app.js                Renders the catalog, search/filters, table, portfolio, nav, review mode
+style.css             Brand tokens at the top (:root)
+structured-data.json  LocalBusiness JSON-LD template (not loaded until verified)
+vercel.json           Clean URLs, caching and security headers
+assets/               Optimized WebP images, favicon, assets/video/ (muted, audio stripped)
+```
+
+## Editing content
+
+Everything lives in **`services.js`**:
+
+- **Change a price or duration:** edit the service object.
+- **Add a service:** copy an object. Use only real, owner-confirmed options and keep the main GlossGenius link. There are no service-specific URLs.
+- **Run a promotion:** add a service with `endsOn: "YYYY-MM-DD"`. It hides itself automatically after that date.
+- **Portfolio:** add `{ src, alt, caption, consent: true }` entries. Only images with written client consent. The "coming soon" panel shows while the list is empty.
+- **Wordmark:** the text logo in `index.html` (marked with a comment) can be swapped for an `<img>`. The rose-and-bow logo is at `assets/logo-badge.webp`.
+
+## Owner review mode
+
+Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?review=1`). A panel lists every open question, and each card shows its flags. Visitors never see this.
+
+### Open items to confirm before launch
+1. **Location:** 1855 Plumas St #5 vs. "Avionce Medical Spa, Reno" in the Instagram bio.
+2. **New Brazilian Wax Client** $60 (female) / $70 (male): is it still running?
+3. **Bring Your Bestie** $100 with soothing mask: terms, duration and how to book.
+4. **Dermaplane Pro Facial** $79: the promo graphic said "until November 30th". Is $79 still the price?
+5. **Happy Hydration Peel** add-on: the $20 promo ended Nov 30, so the site shows the regular $40. Verify.
+6. **Vajacials:** price, duration and description are needed (only the bio mentions them).
+7. **Durations:** Brazilian lists 40+ min, while the archived waxing bundles listed 25+ min. Hyperpigmentation has no duration.
+8. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
+
+### Archived (not shown publicly)
+- Black Friday Waxing Package Bundles: $350+, 25+ min, 4 options, Nov 13–30
+- Black Friday 3-Pack Hyperpigmentation 20% off: $248+, 30+ min, 3 options (Brazilian, perianal, underarms). Note that $248+ doesn't match 20% off the listed 3-pack prices.
+- Happy Hydration Peel $20 promo (normally $40), ended Nov 30
+- Supplied videos that were left out: the Black Friday/Christmas reel (expired promo plus a copyrighted movie clip) and the "$79 until Nov 30" dermaplane reel (expired)
+
+## Content rules followed
+- Booking always goes to GlossGenius and financing to Cherry. The site never simulates appointments or payments.
+- There are no testimonials, only a link to Google reviews. There are no fabricated results.
+- Aftercare comes from Diane's own graphics. Benefits are worded realistically, with no medical guarantees.
+- There's no tracking, no analytics and no intake forms.
+
+## Deploy (Vercel)
+1. In Vercel, go to **Add New → Project** and import `zohebashraf2019-kingzaddy/cherrybottoms`.
+2. Set Framework Preset to **Other**. Leave the build command empty and the output directory as root.
+3. Deploy. Every push to `main` redeploys.
+4. Once the domain is connected:
+   - Add `<link rel="canonical" href="https://DOMAIN/">` in `index.html` (there's a placeholder comment).
+   - Paste the verified JSON from `structured-data.json` into a `<script type="application/ld+json">` tag.
+   - Add `sitemap.xml` and uncomment the Sitemap line in `robots.txt`.
+
+## Local preview
+```
+python3 -m http.server 8000   # then open http://localhost:8000
+```
+
+Optional: to avoid any third-party requests, self-host the Cormorant Garamond and Jost fonts and remove the Google Fonts `<link>`.

@@ -1,0 +1,24 @@
+{
+  "_comment": "NOT LOADED YET. Verify the address, hours and domain, then paste the object below into index.html inside <script type=\"application/ld+json\">...</script>.",
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  "name": "CherryBottoms Aesthetics",
+  "description": "Brazilian waxing, vajacials, dermaplaning, men's waxing and hyperpigmentation lightening in Midtown Reno, NV.",
+  "url": "https://YOUR-DOMAIN/",
+  "telephone": "+1-775-462-4291",
+  "email": "cherrybbsculpting@gmail.com",
+  "image": "https://YOUR-DOMAIN/assets/owner-diane.webp",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1855 Plumas St #5",
+    "addressLocality": "Reno",
+    "addressRegion": "NV",
+    "addressCountry": "US"
+  },
+  "geo": { "@type": "GeoCoordinates", "latitude": 39.506622, "longitude": -119.8130897 },
+  "founder": { "@type": "Person", "name": "Diane Dowdle" },
+  "sameAs": [
+    "https://www.instagram.com/cherrybottoms_aesthetics/",
+    "https://www.facebook.com/cherrybottomsbodysculpting/"
+  ]
+}
