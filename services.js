@@ -144,7 +144,7 @@ window.CB = {
       duration: null,
       deposit: null,
       options: [],
-      description: "Single sessions or 3-session packages for the same area. Choose 4 or more areas for 15% off the total. See the full price table below.",
+      description: "Single sessions or 3-session packages for the same area. Choose 4 or more areas for 15% off the total. Build your plan and see an estimate in the Packages section.",
       status: "active",
       flags: ["No session duration supplied. Add it if known."]
     }
@@ -153,17 +153,21 @@ window.CB = {
   /* Single session / 3 sessions for the same area (save 10%). From the price-list graphic. */
   hyperpigmentation: {
     note: "3 sessions on the same area save 10%. Choose 4 or more areas and get 15% off the total.",
+    multiAreaMin: 4,       // areas needed for the multi-area discount
+    multiAreaDiscount: 0.15,
+    groups: ["Face & neck", "Arms, knees & hands", "Intimate & body"],
     areas: [
-      { area: "Knees / scars / hands", single: 95, three: 257 },
-      { area: "Underarms", single: 115, three: 310 },
-      { area: "Elbows", single: 95, three: 257 },
-      { area: "Neck", single: 115, three: 310 },
-      { area: "Full face", single: 95, three: 257 },
-      { area: "Inner thighs", single: 135, three: 365 },
-      { area: "Brazilian area", single: 185, three: 499 },
-      { area: "Perianal area", single: 135, three: 365 },
-      { area: "Lower buttocks", single: 135, three: 365 }
-    ]
+      { area: "Full face", group: "Face & neck", single: 95, three: 257 },
+      { area: "Neck", group: "Face & neck", single: 115, three: 310 },
+      { area: "Underarms", group: "Arms, knees & hands", single: 115, three: 310 },
+      { area: "Elbows", group: "Arms, knees & hands", single: 95, three: 257 },
+      { area: "Knees / scars / hands", group: "Arms, knees & hands", single: 95, three: 257 },
+      { area: "Brazilian area", group: "Intimate & body", single: 185, three: 499 },
+      { area: "Inner thighs", group: "Intimate & body", single: 135, three: 365 },
+      { area: "Perianal area", group: "Intimate & body", single: 135, three: 365 },
+      { area: "Lower buttocks", group: "Intimate & body", single: 135, three: 365 }
+    ],
+    flags: ["Confirm whether the 15% (4+ areas) discount also applies on top of 3-session package prices. The estimator currently applies it to either."]
   },
 
   /* Expired promotions: never shown publicly, kept for the record. */

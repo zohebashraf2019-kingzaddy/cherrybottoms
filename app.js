@@ -113,12 +113,61 @@
     a.addEventListener("click", function (e) { e.preventDefault(); setCat(a.dataset.filterLink, true); });
   });
 
-  /* Hyperpigmentation table */
+  /* Brightening plan builder (estimate only) */
   var hp = CB.hyperpigmentation;
-  $("#hp-note").textContent = hp.note;
-  $("#hp-prices").innerHTML = hp.areas.map(function (r) {
-    return "<tr><th scope=\"row\">" + esc(r.area) + "</th><td>$" + r.single + "</td><td>$" + r.three + "</td></tr>";
+  var plan = { mode: "single", picked: {} };
+  function money(n) { return "$" + Math.round(n).toLocaleString("en-US"); }
+  $("#plan-groups").innerHTML = hp.groups.map(function (g) {
+    return '<div class="plan-group"><h4>' + esc(g) + '</h4><div class="tiles">' +
+      hp.areas.map(function (r, i) {
+        if (r.group !== g) return "";
+        return '<button type="button" class="tile" data-i="' + i + '" aria-pressed="false">' +
+          '<span class="tile-name">' + esc(r.area) + '</span>' +
+          '<span class="tile-price" data-single="' + r.single + '" data-three="' + r.three + '">$' + r.single + '</span>' +
+          '<span class="tile-check" aria-hidden="true"></span></button>';
+      }).join("") + "</div></div>";
   }).join("");
+
+  function renderPlan() {
+    var key = plan.mode;
+    $$(".tile").forEach(function (t) {
+      var r = hp.areas[t.dataset.i], on = !!plan.picked[t.dataset.i];
+      t.setAttribute("aria-pressed", String(on));
+      $(".tile-price", t).textContent = money(r[key]) + (key === "three" ? " / 3" : "");
+    });
+    $$(".mode").forEach(function (m) { m.setAttribute("aria-pressed", String(m.dataset.mode === key)); });
+
+    var ids = Object.keys(plan.picked), sub = 0;
+    var rows = ids.map(function (i) {
+      var r = hp.areas[i]; sub += r[key];
+      return '<div class="plan-row"><span>' + esc(r.area) + (key === "three" ? " <em>× 3 sessions</em>" : "") + '</span><span>' + money(r[key]) +
+        '</span><button type="button" class="plan-remove" data-i="' + i + '" aria-label="Remove ' + esc(r.area) + '">×</button></div>';
+    });
+    var n = ids.length, min = hp.multiAreaMin, disc = n >= min ? sub * hp.multiAreaDiscount : 0;
+    if (disc) rows.push('<div class="plan-row plan-disc"><span>' + Math.round(hp.multiAreaDiscount * 100) + '% off · ' + n + ' areas</span><span>−' + money(disc) + "</span><span></span></div>");
+    if (key === "three" && n) {
+      var saved = ids.reduce(function (s, i) { return s + hp.areas[i].single * 3 - hp.areas[i].three; }, 0);
+      rows.push('<div class="plan-row plan-disc"><span>Package savings included</span><span>' + money(saved) + "</span><span></span></div>");
+    }
+    $("#plan-list").innerHTML = n ? rows.join("") : '<p class="plan-empty">Tap an area to start your plan.</p>';
+    $("#plan-total").textContent = money(sub - disc);
+
+    var prog = $("#plan-progress");
+    if (!n) prog.innerHTML = '<p class="small">Choose ' + min + ' or more areas and save ' + Math.round(hp.multiAreaDiscount * 100) + '% on your total.</p>';
+    else if (n < min) prog.innerHTML = '<div class="bar"><span style="width:' + (n / min * 100) + '%"></span></div><p class="small">Add <strong>' + (min - n) + ' more area' + (min - n > 1 ? "s" : "") + "</strong> to unlock " + Math.round(hp.multiAreaDiscount * 100) + "% off.</p>";
+    else prog.innerHTML = '<div class="bar full"><span style="width:100%"></span></div><p class="small"><strong>Multi-area discount unlocked.</strong></p>';
+  }
+  $("#plan-groups").addEventListener("click", function (e) {
+    var t = e.target.closest(".tile"); if (!t) return;
+    var i = t.dataset.i; if (plan.picked[i]) delete plan.picked[i]; else plan.picked[i] = 1;
+    renderPlan();
+  });
+  $("#plan-list").addEventListener("click", function (e) {
+    var b = e.target.closest(".plan-remove"); if (!b) return;
+    delete plan.picked[b.dataset.i]; renderPlan();
+  });
+  $$(".mode").forEach(function (m) { m.addEventListener("click", function () { plan.mode = m.dataset.mode; renderPlan(); }); });
+  renderPlan();
 
   /* Portfolio: consented images only */
   var pf = (CB.portfolio || []).filter(function (p) { return p.consent === true; });
@@ -169,6 +218,7 @@
   if (reviewMode) {
     var items = [];
     (B.flags || []).forEach(function (f) { items.push("<li><strong>Business:</strong> " + esc(f) + "</li>"); });
+    (hp.flags || []).forEach(function (f) { items.push("<li><strong>Brightening plan:</strong> " + esc(f) + "</li>"); });
     CB.services.forEach(function (s) { (s.flags || []).forEach(function (f) { items.push("<li><strong>" + esc(s.name) + ":</strong> " + esc(f) + "</li>"); }); });
     var arch = (CB.archive || []).map(function (a) {
       return "<li>" + esc(a.name) + " · " + esc(a.priceLabel) + (a.duration ? " · " + esc(a.duration) : "") + " · ran " + esc(a.ran) +

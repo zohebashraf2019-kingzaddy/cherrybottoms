@@ -109,28 +109,34 @@
 
   <!-- PACKAGES / HYPERPIGMENTATION -->
   <section id="packages" class="section">
-    <div class="split split-top">
-      <div class="reveal">
-        <p class="eyebrow">Packages</p>
-        <h2>Hyperpigmentation lightening</h2>
-        <p>Options for areas of uneven-looking tone, from underarms and knees to intimate areas. Suitability and results vary from person to person, and most people need a series of sessions. A <a href="#services" data-filter-link="facials">Skincare Consult</a> is a good place to start.</p>
-        <p class="offer" id="hp-note"></p>
+    <div class="section-head reveal">
+      <p class="eyebrow">Packages</p>
+      <h2>Build your brightening plan</h2>
+      <p class="muted">Tap the areas you'd like to treat and see an estimate. Results vary from person to person, and most people need a series of sessions. Not sure where to start? Book a <a href="#services" data-filter-link="facials">$20 Skincare Consult</a>.</p>
+    </div>
+
+    <div class="plan reveal">
+      <div class="plan-picker">
+        <div class="plan-mode" role="group" aria-label="Session option">
+          <button type="button" class="mode" data-mode="single" aria-pressed="true">Single session</button>
+          <button type="button" class="mode" data-mode="three" aria-pressed="false">3-session package <span class="mode-tag">save 10%</span></button>
+        </div>
+        <div id="plan-groups"></div>
       </div>
-      <figure class="reveal price-graphic">
-        <img loading="lazy" src="assets/hyperpigmentation-price-list.webp" width="1086" height="1400" alt="CherryBottoms hyperpigmentation lightening price list. The same prices appear in the table on this page.">
-      </figure>
+
+      <aside class="plan-summary" aria-labelledby="plan-title">
+        <p class="eyebrow">Your plan</p>
+        <h3 id="plan-title">Estimate</h3>
+        <div id="plan-list" class="plan-list" aria-live="polite"></div>
+        <div id="plan-progress" class="plan-progress"></div>
+        <div class="plan-total">
+          <span>Estimated total</span>
+          <strong id="plan-total">$0</strong>
+        </div>
+        <a class="btn plan-book" data-link="booking" href="https://cherrybaesthetic.glossgenius.com/" target="_blank" rel="noopener">Book these areas</a>
+        <p class="small muted plan-fine">This is an estimate, not a quote. Diane confirms your final price, any package discount and suitability at booking or during your consult.</p>
+      </aside>
     </div>
-    <div class="tablewrap reveal" tabindex="0" role="region" aria-label="Hyperpigmentation price table">
-      <table>
-        <caption class="sr">Hyperpigmentation lightening prices by area</caption>
-        <thead><tr><th scope="col">Treatment area</th><th scope="col">Single session</th><th scope="col">3 sessions, same area</th></tr></thead>
-        <tbody id="hp-prices"></tbody>
-      </table>
-    </div>
-    <div class="cta-row center">
-      <a class="btn" data-link="booking" href="https://cherrybaesthetic.glossgenius.com/" target="_blank" rel="noopener">Book a lightening session</a>
-    </div>
-    <p class="muted small center">Seasonal promotions show here while they're running. The November Black Friday packages have ended.</p>
   </section>
 
   <!-- PORTFOLIO -->
