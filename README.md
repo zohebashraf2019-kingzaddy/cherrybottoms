@@ -31,6 +31,7 @@ Everything lives in **`services.js`**:
 - **Portfolio:** add `{ src, alt, caption, consent: true }` entries. Only images with written client consent. The "coming soon" panel shows while the list is empty.
 - **Logo:** `assets/logo-cherrybottoms.webp` / `-sm.webp` (background removed, sits on the deep-teal header, footer and founder card). Icons: `favicon-64.png`, `apple-touch-icon.png`. Social preview: `og-cherrybottoms.jpg`.
 - **Colors:** taken from the logo (lagoon teal, cherry red, gold leaf, pearl). Tokens at the top of `style.css`, finishes in the "Elegance layer" block.
+- **Gift cards:** the `#gift-cards` section (`giftcards.js`) previews amount, design, names and message, then sends buyers to GlossGenius. Set the link and amounts in `services.js` → `giftCards`. Nothing typed there is saved or sent.
 - **Prepaid packages:** add a service with `purchase: true`, `compareAt` and `buyUrl`. It shows a "Buy package" button to GlossGenius and stays out of the booking portal (see the 3 Brazilian Waxes package).
 
 ## Booking portal (`book.html`)
@@ -65,7 +66,8 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 8. **Owner name:** the site now uses Diane **Rios** (from her bio). The VoyageDallas interview URL still says Dowdle.
 9. **Founder bio claims:** confirm the Top 3 (89509), Latinas in Power Nevada, Soleish Las Vegas and BBB Accredited mentions before launch.
 10. **3 Brazilian Waxes package** ($180, was $210, 6 months, existing wax clients): add the direct GlossGenius package link to `buyUrl` if there is one.
-11. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
+11. **Gift cards:** paste the direct GlossGenius gift card link into `giftCards.url` (it currently opens her main GlossGenius page) and confirm the custom amount range.
+12. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
 
 ### Archived (not shown publicly)
 - Black Friday Waxing Package Bundles: $350+, 25+ min, 4 options, Nov 13–30

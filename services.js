@@ -191,6 +191,15 @@ window.CB = {
    * by text or email. Nothing is booked or charged until Diane confirms.
    * Hours below are PLACEHOLDERS. Replace them with Diane's real schedule.
    */
+  giftCards: {
+    // Paste the direct GlossGenius gift card link here when you have it.
+    url: "https://cherrybaesthetic.glossgenius.com/",
+    amounts: [50, 75, 100, 200],
+    customMin: 25,
+    customMax: 1000,
+    flags: ["Gift card button opens the main GlossGenius page. Replace giftCards.url with the direct gift card link.", "Confirm the custom amount range ($25 to $1,000 is a placeholder)."]
+  },
+
   bookingPortal: {
     mode: "request",
     hours: {               // 0 = Sunday ... 6 = Saturday; null = closed. 24h "HH:MM".

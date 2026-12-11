@@ -37,6 +37,7 @@
     <a href="#about">Meet Diane</a>
     <a href="#services">Services</a>
     <a href="#packages">Packages</a>
+    <a href="#gift-cards">Gift Cards</a>
     <a href="#journal">Skin Journal</a>
     <a href="#financing">Financing</a>
     <a href="#reviews">Reviews</a>
@@ -174,6 +175,79 @@
         <a class="btn plan-book" id="plan-book" href="book.html?service=hyperpigmentation">Book these areas</a>
         <p class="small muted plan-fine">This is an estimate, not a quote. Diane confirms your final price, any package discount and suitability at booking or during your consult.</p>
       </aside>
+    </div>
+  </section>
+
+  <!-- GIFT CARDS -->
+  <section id="gift-cards" class="section gift">
+    <div class="section-head reveal">
+      <p class="eyebrow">Gift cards</p>
+      <h2>Give the gift of glow</h2>
+      <p class="muted">Design a CherryBottoms gift card for someone you love, or treat yourself. Preview it here, then finish on secure GlossGenius checkout.</p>
+    </div>
+
+    <div class="gift-wrap reveal">
+      <div class="gift-stage">
+        <div id="gc-card" class="gc-card gc-signature" role="img" aria-label="Gift card preview">
+          <span class="gc-sheen" aria-hidden="true"></span>
+          <div class="gc-top">
+            <img class="gc-seal" src="assets/cb-seal.webp" width="240" height="240" alt="">
+            <span class="gc-brand">CherryBottoms<em>Aesthetics</em></span>
+          </div>
+          <p class="gc-occasion" id="gc-occasion">With Love</p>
+          <div class="gc-bottom">
+            <div class="gc-names"><span id="gc-to">For someone special</span><span id="gc-from"></span></div>
+            <strong class="gc-amount" id="gc-amount">$50</strong>
+          </div>
+        </div>
+        <p class="gc-message" id="gc-message" hidden></p>
+        <div class="gc-covers" id="gc-covers" aria-live="polite"></div>
+      </div>
+
+      <form class="gift-form" id="gift-form" novalidate>
+        <fieldset class="field">
+          <legend>Choose an amount</legend>
+          <div class="gc-chips" id="gc-amounts" role="group" aria-label="Gift card amount"></div>
+          <div class="gc-custom" id="gc-custom-wrap" hidden>
+            <label for="gc-custom">Custom amount</label>
+            <div class="gc-dollar"><span aria-hidden="true">$</span><input id="gc-custom" type="number" inputmode="numeric" min="25" max="1000" step="5" placeholder="150"></div>
+            <p class="small muted" id="gc-custom-hint"></p>
+          </div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Choose a design</legend>
+          <div class="gc-designs" id="gc-designs" role="radiogroup" aria-label="Gift card design"></div>
+        </fieldset>
+
+        <fieldset class="field">
+          <legend>Who is this gift card for?</legend>
+          <div class="gc-chips" role="group" aria-label="Recipient">
+            <button type="button" class="chip" data-for="other" aria-pressed="true">Someone else</button>
+            <button type="button" class="chip" data-for="self" aria-pressed="false">Myself</button>
+          </div>
+        </fieldset>
+
+        <div class="field-row" id="gc-names">
+          <div class="field"><label for="gc-to-in">Recipient name</label><input id="gc-to-in" type="text" maxlength="40" autocomplete="off" placeholder="Their name"></div>
+          <div class="field"><label for="gc-from-in">From</label><input id="gc-from-in" type="text" maxlength="40" autocomplete="off" placeholder="Your name"></div>
+        </div>
+        <div class="field">
+          <label for="gc-msg">Message <span class="muted small">(optional)</span></label>
+          <textarea id="gc-msg" maxlength="160" rows="3" placeholder="You deserve a little self-care. Enjoy!"></textarea>
+          <p class="small muted gc-count"><span id="gc-count">0</span>/160</p>
+        </div>
+
+        <div class="gc-delivery">
+          <p><strong>Delivery:</strong> you'll enter the recipient's email and choose a delivery date at checkout. Scheduled cards arrive at 8:00 AM Pacific, or right away if you send it today.</p>
+        </div>
+
+        <div class="gc-actions">
+          <a class="btn" id="gc-buy" data-link="giftcards" href="https://cherrybaesthetic.glossgenius.com/" target="_blank" rel="noopener">Continue to secure checkout <span aria-hidden="true">↗</span></a>
+          <button type="button" class="btn btn-ghost" id="gc-copy">Copy my card details</button>
+        </div>
+        <p class="small muted" id="gc-copy-status" aria-live="polite">Tip: copy your details first, then paste them into the GlossGenius gift card form. Nothing you type here is saved or sent.</p>
+      </form>
     </div>
   </section>
 
@@ -342,5 +416,6 @@
 
 <script src="services.js"></script>
 <script src="app.js"></script>
+<script src="giftcards.js"></script>
 </body>
 </html>

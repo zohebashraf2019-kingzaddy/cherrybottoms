@@ -26,7 +26,7 @@
   var live = CB.services.filter(function (s) { return s.status !== "archived"; });
 
   /* Bind links and text from the catalog so they are edited in one place */
-  var linkMap = { booking: B.booking, portal: B.portal || B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook, yelp: B.yelp,
+  var linkMap = { booking: B.booking, portal: B.portal || B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook, yelp: B.yelp, giftcards: (CB.giftCards || {}).url,
     reviews: B.reviews, maps: B.maps, press: B.press, phone: B.phoneHref, sms: B.sms, email: "mailto:" + B.email };
   $$("[data-link]").forEach(function (a) { var u = linkMap[a.dataset.link]; if (u) a.href = u; });
   $$("[data-text]").forEach(function (el) { var t = B[el.dataset.text]; if (t) el.textContent = t; });
