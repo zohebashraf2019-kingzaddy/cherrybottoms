@@ -191,6 +191,13 @@ window.CB = {
    * by text or email. Nothing is booked or charged until Diane confirms.
    * Hours below are PLACEHOLDERS. Replace them with Diane's real schedule.
    */
+  contactForm: {
+    // Paste the form service endpoint here (e.g. https://formspree.io/f/XXXX).
+    // Left empty, the form opens a pre-written text or email to Diane instead.
+    endpoint: "",
+    flags: ["Contact form has no endpoint yet. Messages open the visitor's text/email app until contactForm.endpoint is set."]
+  },
+
   giftCards: {
     // Paste the direct GlossGenius gift card link here when you have it.
     url: "https://cherrybaesthetic.glossgenius.com/",

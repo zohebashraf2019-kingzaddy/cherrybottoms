@@ -368,12 +368,13 @@
       <details><summary>Do you wax men?</summary><p>Yes. Brazilian waxing is available for male anatomy. See <a href="#services" data-filter-link="mens-waxing">Men's Waxing</a> for current pricing.</p></details>
       <details><summary>Can I pay in installments?</summary><p>You can apply for a payment plan through <a data-link="financing" href="https://pay.withcherry.com/cherrybottoms-aesthetics" target="_blank" rel="noopener">Cherry</a>. Approval and terms are set by Cherry and its lending partners.</p></details>
       <details><summary>Will hyperpigmentation lightening work for me?</summary><p>Results depend on your skin, the cause of the discoloration and how consistently you follow aftercare, and nothing is guaranteed. Book a Skincare Consult so Diane can assess your skin and recommend a plan.</p></details>
+      <p class="faq-more">Have another question? <a href="#ask">Ask Diane directly</a>.</p>
     </div>
   </section>
 
   <!-- CONTACT -->
   <section id="contact" class="section">
-    <div class="split split-top">
+    <div class="split split-top contact-split">
       <div class="reveal">
         <p class="eyebrow">Come visit</p>
         <h2>Your next glow starts here.</h2>
@@ -389,15 +390,56 @@
           <a class="btn" data-link="maps" href="#" target="_blank" rel="noopener">Get directions</a>
           <a class="btn btn-ghost" data-link="sms" href="sms:+17754624291?body=LINK">Text "LINK" to book</a>
         </div>
+        <div class="follow">
+          <h3>Follow along</h3>
+          <ul class="social">
+            <li><a data-link="instagram" href="https://www.instagram.com/cherrybottoms_aesthetics/" target="_blank" rel="noopener">Instagram · @cherrybottoms_aesthetics</a></li>
+            <li><a data-link="facebook" href="https://www.facebook.com/cherrybottomsbodysculpting/" target="_blank" rel="noopener">Facebook</a></li>
+            <li><a data-link="reviews" href="#" target="_blank" rel="noopener">Google reviews</a></li>
+            <li><a data-link="yelp" href="https://www.yelp.com/biz/cherry-bottoms-aesthetics-reno" target="_blank" rel="noopener">Yelp · CherryBottoms Aesthetics</a></li>
+          </ul>
+        </div>
       </div>
-      <div class="reveal follow">
-        <h3>Follow along</h3>
-        <ul class="social">
-          <li><a data-link="instagram" href="https://www.instagram.com/cherrybottoms_aesthetics/" target="_blank" rel="noopener">Instagram · @cherrybottoms_aesthetics</a></li>
-          <li><a data-link="facebook" href="https://www.facebook.com/cherrybottomsbodysculpting/" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a data-link="reviews" href="#" target="_blank" rel="noopener">Google reviews</a></li>
-          <li><a data-link="yelp" href="https://www.yelp.com/biz/cherry-bottoms-aesthetics-reno" target="_blank" rel="noopener">Yelp · CherryBottoms Aesthetics</a></li>
-        </ul>
+
+      <div class="ask reveal" id="ask">
+        <p class="eyebrow">Questions?</p>
+        <h3>Ask Diane anything</h3>
+        <p class="muted">Curious about a service, prep, aftercare or pricing? Send a note and Diane will get back to you personally.</p>
+
+        <form id="ask-form" class="ask-form" novalidate>
+          <div id="ask-errors" class="form-errors" role="alert" hidden></div>
+          <div class="field-row">
+            <div class="field"><label for="ask-name">Your name</label><input id="ask-name" name="name" type="text" autocomplete="name" maxlength="60" required></div>
+            <div class="field"><label for="ask-topic">Question about</label>
+              <select id="ask-topic" name="topic"></select>
+            </div>
+          </div>
+          <div class="field-row">
+            <div class="field"><label for="ask-email">Email</label><input id="ask-email" name="email" type="email" autocomplete="email" maxlength="100"></div>
+            <div class="field"><label for="ask-phone">Phone</label><input id="ask-phone" name="phone" type="tel" autocomplete="tel" maxlength="20"></div>
+          </div>
+          <p class="small muted ask-hint">Add an email or phone number so Diane can reply.</p>
+          <fieldset class="field">
+            <legend>Best way to reach you</legend>
+            <div class="radio-row">
+              <label class="check"><input type="radio" name="reply" value="Text" checked> Text</label>
+              <label class="check"><input type="radio" name="reply" value="Email"> Email</label>
+              <label class="check"><input type="radio" name="reply" value="Call"> Call</label>
+            </div>
+          </fieldset>
+          <div class="field">
+            <label for="ask-msg">Your question</label>
+            <textarea id="ask-msg" name="message" rows="5" maxlength="1200" required placeholder="Hi Diane, I'm thinking about my first Brazilian and wanted to ask…"></textarea>
+          </div>
+          <p class="small muted">Please don't include medical history or other sensitive health details here. Diane will go over anything personal with you privately.</p>
+          <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+          <label class="check agree"><input type="checkbox" id="ask-ok" required> I agree to be contacted about my question.</label>
+          <div class="ask-actions">
+            <button class="btn" type="submit" id="ask-send">Send my question</button>
+            <span class="small muted" id="ask-mode"></span>
+          </div>
+          <p id="ask-status" class="ask-status" aria-live="polite" tabindex="-1" hidden></p>
+        </form>
       </div>
     </div>
   </section>
@@ -417,5 +459,6 @@
 <script src="services.js"></script>
 <script src="app.js"></script>
 <script src="giftcards.js"></script>
+<script src="contact.js"></script>
 </body>
 </html>

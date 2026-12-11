@@ -624,3 +624,23 @@ h1 em{color:var(--burgundy)}
   .gc-designs{grid-template-columns:repeat(3,1fr);gap:8px}
   .gc-swatch{font-size:.82rem;padding:4px}
 }
+
+/* Ask Diane questions form */
+.contact-split{align-items:start}
+.contact-split .follow{margin-top:34px}
+.ask{position:relative;border-radius:var(--radius);padding:clamp(24px,3.5vw,40px);border:1.5px solid transparent;background:linear-gradient(var(--pearl),var(--pearl)) padding-box,var(--gold-grad) border-box;box-shadow:0 30px 60px -40px rgba(4,37,40,.6);scroll-margin-top:110px}
+.ask h3{margin-bottom:.3em}
+.ask-form{margin-top:18px}
+.field select{width:100%;font:inherit;font-size:1rem;padding:12px 40px 12px 14px;border:1px solid rgba(23,23,23,.2);border-radius:10px;background:var(--ivory) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23A3111F' stroke-width='1.6'/%3E%3C/svg%3E") no-repeat right 14px center;color:var(--ink);appearance:none;-webkit-appearance:none}
+.field select:focus{outline:2px solid var(--teal);outline-offset:1px;background-color:#fff}
+.ask-hint{margin:-10px 0 16px}
+.radio-row .check input{accent-color:var(--burgundy)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ask .agree{margin:6px 0 18px!important}
+.ask-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px}
+.ask-actions .btn[disabled]{opacity:.6;cursor:wait}
+.ask-status{margin:16px 0 0;padding:12px 16px;border-radius:12px;font-size:.95rem;outline:none}
+.ask-status.ok{background:rgba(1,165,173,.1);color:var(--teal-ink);box-shadow:inset 0 0 0 1px rgba(1,165,173,.3)}
+.ask-status.err{background:#FFF6F5;color:#8C1D18;box-shadow:inset 0 0 0 1px #E8B4B0}
+.faq-more{margin-top:24px;font-family:var(--serif);font-size:1.25rem;font-style:italic}
+@media (max-width:620px){ .ask-actions .btn{width:100%;justify-content:center} }

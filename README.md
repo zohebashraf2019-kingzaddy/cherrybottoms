@@ -66,8 +66,9 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 8. **Owner name:** the site now uses Diane **Rios** (from her bio). The VoyageDallas interview URL still says Dowdle.
 9. **Founder bio claims:** confirm the Top 3 (89509), Latinas in Power Nevada, Soleish Las Vegas and BBB Accredited mentions before launch.
 10. **3 Brazilian Waxes package** ($180, was $210, 6 months, existing wax clients): add the direct GlossGenius package link to `buyUrl` if there is one.
-11. **Gift cards:** paste the direct GlossGenius gift card link into `giftCards.url` (it currently opens her main GlossGenius page) and confirm the custom amount range.
-12. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
+11. **Contact form:** create a form service (e.g. Formspree) and paste its endpoint into `services.js` → `contactForm.endpoint`. Until then, questions open a pre-written text or email to Diane. Update the privacy page with the chosen provider.
+12. **Gift cards:** paste the direct GlossGenius gift card link into `giftCards.url` (it currently opens her main GlossGenius page) and confirm the custom amount range.
+13. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
 
 ### Archived (not shown publicly)
 - Black Friday Waxing Package Bundles: $350+, 25+ min, 4 options, Nov 13–30
@@ -79,7 +80,7 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 - Booking always goes to GlossGenius and financing to Cherry. The site never simulates appointments or payments.
 - There are no testimonials, only a link to Google reviews. There are no fabricated results.
 - Aftercare comes from Diane's own graphics. Benefits are worded realistically, with no medical guarantees.
-- There's no tracking, no analytics and no intake forms.
+- There's no tracking and no analytics. The only form is the "Ask Diane" questions form (`contact.js`), which asks people not to include health details.
 
 ## Deploy (Vercel)
 1. In Vercel, go to **Add New → Project** and import `zohebashraf2019-kingzaddy/cherrybottoms`.
