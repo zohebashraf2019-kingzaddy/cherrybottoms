@@ -15,7 +15,7 @@
   --radius:18px; --wrap:1180px; --pad:clamp(20px,5vw,64px);
 }
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
 body{margin:0;background:var(--ivory);color:var(--ink);font:400 17px/1.7 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
 img,video{max-width:100%;height:auto;display:block}
 a{color:var(--burgundy);text-underline-offset:3px}
@@ -419,7 +419,8 @@ address{font-style:normal;font-family:var(--serif);font-size:1.4rem;line-height:
 body{background:var(--ivory) radial-gradient(1200px 600px at 85% -10%,rgba(1,165,173,.07),transparent 60%) no-repeat}
 
 /* Gold hairline used as a divider under bands */
-.topbar,.site-header,.strip,.site-footer{position:relative}
+.topbar,.strip,.site-footer{position:relative}
+.site-header{position:sticky;top:0;z-index:50}
 .site-header::after,.strip::before,.strip::after,.site-footer::before{content:"";position:absolute;left:0;right:0;height:1px;background:var(--gold-grad);opacity:.85}
 .site-header::after{bottom:0}
 .strip::before,.site-footer::before{top:0}
@@ -644,3 +645,14 @@ h1 em{color:var(--burgundy)}
 .ask-status.err{background:#FFF6F5;color:#8C1D18;box-shadow:inset 0 0 0 1px #E8B4B0}
 .faq-more{margin-top:24px;font-family:var(--serif);font-size:1.25rem;font-style:italic}
 @media (max-width:620px){ .ask-actions .btn{width:100%;justify-content:center} }
+
+/* Sticky header: slims down once the page scrolls */
+.site-header{transition:padding .3s ease,box-shadow .3s ease}
+.brand-logo img{transition:height .3s ease,transform .35s ease}
+.site-header.scrolled{padding-top:4px;padding-bottom:4px;box-shadow:0 16px 34px -18px rgba(4,37,40,.85)}
+.site-header.scrolled .brand-logo img{height:52px}
+@media (max-width:960px){ .site-header.scrolled .brand-logo img{height:46px} }
+@media (max-width:620px){ .site-header.scrolled .brand-logo img{height:42px} }
+/* Highlight the section you're in */
+.site-nav a.is-current:not(.btn){color:var(--gold-light)}
+.site-nav a.is-current:not(.btn)::after{width:100%}

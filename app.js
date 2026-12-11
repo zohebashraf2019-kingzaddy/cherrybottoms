@@ -237,3 +237,25 @@
     $("button", panel).addEventListener("click", function () { panel.hidden = true; });
   }
 })();
+
+/* Sticky header: compact state + current-section highlight */
+(function () {
+  var header = document.querySelector(".site-header");
+  if (!header) return;
+  var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 40); };
+  window.addEventListener("scroll", onScroll, { passive: true }); onScroll();
+
+  var links = Array.prototype.slice.call(document.querySelectorAll('.site-nav a[href^="#"]'));
+  if (!("IntersectionObserver" in window) || !links.length) return;
+  var byId = {};
+  links.forEach(function (a) { byId[a.getAttribute("href").slice(1)] = a; });
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      links.forEach(function (a) { a.classList.remove("is-current"); a.removeAttribute("aria-current"); });
+      var a = byId[e.target.id];
+      if (a) { a.classList.add("is-current"); a.setAttribute("aria-current", "location"); }
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+})();
