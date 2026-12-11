@@ -18,7 +18,7 @@
 window.CB = {
   business: {
     name: "CherryBottoms Aesthetics",
-    owner: "Diane Dowdle",
+    owner: "Diane Rios",
     tagline: "Waxing & Skincare · Reno, NV",
     address: "1855 Plumas St #5, Reno, NV",
     venue: "Inside Avionce Medical Spa",
@@ -31,6 +31,7 @@ window.CB = {
     financing: "https://pay.withcherry.com/cherrybottoms-aesthetics",
     instagram: "https://www.instagram.com/cherrybottoms_aesthetics/",
     facebook: "https://www.facebook.com/cherrybottomsbodysculpting/",
+    yelp: "https://www.yelp.com/biz/cherry-bottoms-aesthetics-reno",
     reviews: "https://www.google.com/maps/place//@39.506622,-119.8130897,17z/data=!3m1!4b1!4m3!3m2!1s0x80993fc55462ffa7:0x2cdb26a8c75c816e!12e1",
     maps: "https://www.google.com/maps/search/?api=1&query=1855+Plumas+St+%235+Reno+NV",
     press: "https://voyagedallas.com/interview/exploring-life-business-with-diane-dowdle-of-cherrybottoms-aesthetics",
@@ -64,6 +65,28 @@ window.CB = {
       flags: [
         "New-client promo pricing ($60 / $70): confirm it is still running and has no end date.",
         "Duration 40+ min on GlossGenius, but the archived Black Friday waxing bundles listed 25+ min. Confirm."
+      ]
+    },
+    {
+      id: "brazilian-3-pack",
+      name: "3 Brazilian Waxes Package",
+      categories: ["waxing"],
+      purchase: true,               // prepaid package: bought on GlossGenius, not booked in the portal
+      priceFrom: 180,
+      priceLabel: "$180",
+      compareAt: "$210",
+      duration: "Valid for 6 months",
+      deposit: "For existing wax clients",
+      options: [
+        { name: "3 × Brazilian wax (existing wax clients)", price: "Included" },
+        { name: "You save", price: "$30" }
+      ],
+      description: "Prepay your next three Brazilian waxes and save $30. Your routine is set, so staying on your 4–6 week rhythm is effortless. Buy the package on GlossGenius, then book each visit as usual.",
+      buyUrl: "https://cherrybaesthetic.glossgenius.com/",
+      status: "live",
+      flags: [
+        "Button opens the main GlossGenius page. Paste the package's direct GlossGenius link into buyUrl if there is one.",
+        "Terms & conditions come from GlossGenius. Confirm the 6-month validity and existing-client requirement."
       ]
     },
     {

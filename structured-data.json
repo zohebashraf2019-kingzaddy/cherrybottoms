@@ -16,9 +16,10 @@
     "addressCountry": "US"
   },
   "geo": { "@type": "GeoCoordinates", "latitude": 39.506622, "longitude": -119.8130897 },
-  "founder": { "@type": "Person", "name": "Diane Dowdle" },
+  "founder": { "@type": "Person", "name": "Diane Rios" },
   "sameAs": [
     "https://www.instagram.com/cherrybottoms_aesthetics/",
-    "https://www.facebook.com/cherrybottomsbodysculpting/"
+    "https://www.facebook.com/cherrybottomsbodysculpting/",
+    "https://www.yelp.com/biz/cherry-bottoms-aesthetics-reno"
   ]
 }

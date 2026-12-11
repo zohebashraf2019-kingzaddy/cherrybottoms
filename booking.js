@@ -27,7 +27,7 @@
 
   var today = new Date(); today.setHours(0, 0, 0, 0);
   var bookable = CB.services.filter(function (s) {
-    return s.status !== "archived" && !(s.endsOn && s.endsOn < ymd(today)) && P.addOns.indexOf(s.id) === -1;
+    return s.status !== "archived" && !s.purchase && !(s.endsOn && s.endsOn < ymd(today)) && P.addOns.indexOf(s.id) === -1;
   });
   var addOnSvcs = CB.services.filter(function (s) { return P.addOns.indexOf(s.id) > -1 && s.status !== "archived"; });
 

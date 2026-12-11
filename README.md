@@ -1,6 +1,6 @@
 # CherryBottoms Aesthetics website
 
-A luxury boutique site for **CherryBottoms Aesthetics**, Diane Dowdle's woman- and Latin-owned intimate spa in Midtown Reno, NV. Built by Nexora Digital.
+A luxury boutique site for **CherryBottoms Aesthetics**, Diane Rios's woman- and Latin-owned intimate spa in Midtown Reno, NV. Built by Nexora Digital.
 
 It's a static site with no build step and no framework, so it deploys to Vercel as-is.
 
@@ -29,7 +29,9 @@ Everything lives in **`services.js`**:
 - **Add a service:** copy an object. Use only real, owner-confirmed options and keep the main GlossGenius link. There are no service-specific URLs.
 - **Run a promotion:** add a service with `endsOn: "YYYY-MM-DD"`. It hides itself automatically after that date.
 - **Portfolio:** add `{ src, alt, caption, consent: true }` entries. Only images with written client consent. The "coming soon" panel shows while the list is empty.
-- **Wordmark:** the text logo in `index.html` (marked with a comment) can be swapped for an `<img>`. The rose-and-bow logo is at `assets/logo-badge.webp`.
+- **Logo:** `assets/logo-cherrybottoms.webp` / `-sm.webp` (background removed, sits on the deep-teal header, footer and founder card). Icons: `favicon-64.png`, `apple-touch-icon.png`. Social preview: `og-cherrybottoms.jpg`.
+- **Colors:** taken from the logo (lagoon teal, cherry red, gold leaf, pearl). Tokens at the top of `style.css`, finishes in the "Elegance layer" block.
+- **Prepaid packages:** add a service with `purchase: true`, `compareAt` and `buyUrl`. It shows a "Buy package" button to GlossGenius and stays out of the booking portal (see the 3 Brazilian Waxes package).
 
 ## Booking portal (`book.html`)
 
@@ -60,7 +62,10 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 5. **Happy Hydration Peel** add-on: the $20 promo ended Nov 30, so the site shows the regular $40. Verify.
 6. **Vajacials:** price, duration and description are needed (only the bio mentions them).
 7. **Durations:** Brazilian lists 40+ min, while the archived waxing bundles listed 25+ min. Hyperpigmentation has no duration.
-8. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
+8. **Owner name:** the site now uses Diane **Rios** (from her bio). The VoyageDallas interview URL still says Dowdle.
+9. **Founder bio claims:** confirm the Top 3 (89509), Latinas in Power Nevada, Soleish Las Vegas and BBB Accredited mentions before launch.
+10. **3 Brazilian Waxes package** ($180, was $210, 6 months, existing wax clients): add the direct GlossGenius package link to `buyUrl` if there is one.
+11. **Privacy/Terms** text approval, the domain (for canonical, sitemap and JSON-LD) and Google Business hours.
 
 ### Archived (not shown publicly)
 - Black Friday Waxing Package Bundles: $350+, 25+ min, 4 options, Nov 13–30

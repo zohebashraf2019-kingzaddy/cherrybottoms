@@ -26,7 +26,7 @@
   var live = CB.services.filter(function (s) { return s.status !== "archived"; });
 
   /* Bind links and text from the catalog so they are edited in one place */
-  var linkMap = { booking: B.booking, portal: B.portal || B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook,
+  var linkMap = { booking: B.booking, portal: B.portal || B.booking, financing: B.financing, instagram: B.instagram, facebook: B.facebook, yelp: B.yelp,
     reviews: B.reviews, maps: B.maps, press: B.press, phone: B.phoneHref, sms: B.sms, email: "mailto:" + B.email };
   $$("[data-link]").forEach(function (a) { var u = linkMap[a.dataset.link]; if (u) a.href = u; });
   $$("[data-text]").forEach(function (el) { var t = B[el.dataset.text]; if (t) el.textContent = t; });
@@ -61,19 +61,22 @@
     if (s.duration) meta.push("<span>" + esc(s.duration) + "</span>");
     else meta.push("<span>Duration confirmed at booking</span>");
     if (s.deposit) meta.push("<span>" + esc(s.deposit) + "</span>");
+    var was = s.compareAt ? ' <s class="was">' + esc(s.compareAt) + '</s>' : "";
+    var cta = s.purchase
+      ? '<a class="btn btn-sm" href="' + esc(s.buyUrl || B.booking) + '" target="_blank" rel="noopener">Buy package<span class="sr"> (' + esc(s.name) + ', opens GlossGenius)</span> <span aria-hidden="true">↗</span></a>'
+      : '<a class="btn btn-sm" href="' + esc((B.portal || B.booking) + "?service=" + encodeURIComponent(s.id)) + '">Book this<span class="sr"> (' + esc(s.name) + ")</span></a>";
     var opts = s.options && s.options.length
       ? '<ul class="options">' + s.options.map(function (o) { return "<li><span>" + esc(o.name) + "</span><strong>" + esc(o.price) + "</strong></li>"; }).join("") + "</ul>"
       : "";
     var note = s.status === "needs-confirmation" ? '<p class="note">Please confirm current pricing and availability when you book.</p>' : "";
     var flags = reviewMode && s.flags && s.flags.length
       ? '<ul class="flags">' + s.flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") + "</ul>" : "";
-    return '<article class="card">' +
+    return '<article class="card' + (s.purchase ? " card-package" : "") + '">' + (s.purchase ? '<span class="ribbon">Package · save</span>' : "") +
       "<h4>" + esc(s.name) + "</h4>" +
-      '<div class="price">' + esc(s.priceLabel) + "</div>" +
+      '<div class="price">' + esc(s.priceLabel) + was + "</div>" +
       '<div class="meta">' + meta.join("") + "</div>" +
       opts + "<p>" + esc(s.description) + "</p>" + note + flags +
-      '<a class="btn btn-sm" href="' + esc((B.portal || B.booking) + "?service=" + encodeURIComponent(s.id)) + '">Book this<span class="sr"> (' + esc(s.name) + ")</span></a>" +
-      "</article>";
+      cta + "</article>";
   }
 
   function matches(s) {
