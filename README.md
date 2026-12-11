@@ -29,7 +29,7 @@ Everything lives in **`services.js`**:
 - **Add a service:** copy an object. Use only real, owner-confirmed options and keep the main GlossGenius link. There are no service-specific URLs.
 - **Run a promotion:** add a service with `endsOn: "YYYY-MM-DD"`. It hides itself automatically after that date.
 - **Portfolio:** add `{ src, alt, caption, consent: true }` entries. Only images with written client consent. The "coming soon" panel shows while the list is empty.
-- **Logo:** `assets/logo-cherrybottoms.webp` / `-sm.webp` (background removed, sits on the deep-teal header, footer and founder card). Icons: `favicon-64.png`, `apple-touch-icon.png`. Social preview: `og-cherrybottoms.jpg`.
+- **Logo:** `assets/logo-cherrybottoms.webp` / `-sm.webp` (background removed, sits on the deep-teal header, footer and founder card). Icons (CB monogram): `/favicon.ico`, `assets/favicon-16/32/48/192/512.png`, `apple-touch-icon.png`, `site.webmanifest`. Links carry `?v=3`; bump it if the icon changes so browsers refresh. Social preview: `og-cherrybottoms.jpg`.
 - **Colors:** taken from the logo (lagoon teal, cherry red, gold leaf, pearl). Tokens at the top of `style.css`, finishes in the "Elegance layer" block.
 - **Gift cards:** the `#gift-cards` section (`giftcards.js`) previews amount, design, names and message, then sends buyers to GlossGenius. Set the link and amounts in `services.js` → `giftCards`. Nothing typed there is saved or sent.
 - **Prepaid packages:** add a service with `purchase: true`, `compareAt` and `buyUrl`. It shows a "Buy package" button to GlossGenius and stays out of the booking portal (see the 3 Brazilian Waxes package).
@@ -88,6 +88,8 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 3. Deploy. Every push to `main` redeploys.
 4. Once the domain is connected:
    - Add `<link rel="canonical" href="https://DOMAIN/">` in `index.html` (there's a placeholder comment).
+   - Change `og:image` to the full address `https://DOMAIN/assets/og-cherrybottoms.jpg` so the logo shows when the link is shared.
+   - In Google Search Console, request indexing so Google picks up the CB favicon.
    - Paste the verified JSON from `structured-data.json` into a `<script type="application/ld+json">` tag.
    - Add `sitemap.xml` and uncomment the Sitemap line in `robots.txt`.
 
