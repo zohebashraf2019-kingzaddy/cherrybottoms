@@ -259,3 +259,17 @@
   }, { rootMargin: "-45% 0px -50% 0px" });
   Object.keys(byId).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
 })();
+
+/* Logo always returns to the very top of the page */
+(function () {
+  var logo = document.querySelector('.brand-logo[href="#top"]');
+  if (!logo) return;
+  logo.addEventListener("click", function (e) {
+    e.preventDefault();
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    var nav = document.getElementById("site-nav"), t = document.querySelector(".nav-toggle");
+    if (nav && nav.classList.contains("open")) { nav.classList.remove("open"); if (t) t.setAttribute("aria-expanded", "false"); }
+  });
+})();
