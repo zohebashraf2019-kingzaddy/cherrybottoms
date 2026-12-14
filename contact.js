@@ -21,6 +21,16 @@
   });
   $("ask-topic").innerHTML = html;
 
+  /* /contact?topic=Vajacial#ask preselects a topic (added to the list if it isn't there yet) */
+  var qTopic = (location.search.match(/[?&]topic=([^&#]*)/) || [])[1];
+  if (qTopic) {
+    qTopic = decodeURIComponent(qTopic.replace(/\+/g, " ")).slice(0, 80);
+    var sel = $("ask-topic"), found = false;
+    Array.prototype.forEach.call(sel.options, function (o) { if (o.text === qTopic) found = true; });
+    if (!found) { var o = document.createElement("option"); o.textContent = qTopic; sel.insertBefore(o, sel.options[1] || null); }
+    sel.value = qTopic;
+  }
+
   /* Let links like <a href="#ask" data-ask-topic="Gift cards"> preselect a topic */
   document.addEventListener("click", function (e) {
     var a = e.target.closest("[data-ask-topic]"); if (!a) return;

@@ -35,20 +35,27 @@ window.CB = {
     reviews: "https://www.google.com/maps/place//@39.506622,-119.8130897,17z/data=!3m1!4b1!4m3!3m2!1s0x80993fc55462ffa7:0x2cdb26a8c75c816e!12e1",
     maps: "https://www.google.com/maps/search/?api=1&query=1855+Plumas+St+%235+Reno+NV",
     press: "https://voyagedallas.com/interview/exploring-life-business-with-diane-dowdle-of-cherrybottoms-aesthetics",
-    flags: ["Confirm 1855 Plumas St #5 / Avionce Medical Spa location before launch."]
+    site: "https://cherrybottoms.vercel.app",   // canonical domain: change when a custom domain is connected
+    hoursNote: "By appointment only. Open times show in the booking portal.",
+    flags: [
+      "Confirm 1855 Plumas St #5 / Avionce Medical Spa location before launch.",
+      "Canonical URLs, sitemap and structured data use https://cherrybottoms.vercel.app. Update business.site (and rerun tools/build.py) when a custom domain is connected.",
+      "No verified business hours yet. The site says 'By appointment only'. Add Diane's real hours (also used by the booking portal)."
+    ]
   },
 
   categories: [
-    { id: "waxing", label: "Waxing", blurb: "Brazilian waxing with guided aftercare in a private, welcoming studio." },
-    { id: "vajacials", label: "Vajacials", blurb: "Intimate skincare focused on comfort, clarity and care for the bikini area." },
-    { id: "facials", label: "Facials", blurb: "Dermaplaning, peels and one-on-one skin consultations." },
-    { id: "hyperpigmentation", label: "Hyperpigmentation", blurb: "Lightening treatments for areas of uneven-looking tone. Results vary by person." },
-    { id: "mens-waxing", label: "Men's Waxing", blurb: "Brazilian waxing for male anatomy, done with the same discretion and care." }
+    { id: "waxing", page: "/services/brazilian-waxing", label: "Waxing", blurb: "Brazilian waxing with guided aftercare in a private, welcoming studio." },
+    { id: "vajacials", page: "/services/vajacial", label: "Vajacials", blurb: "Intimate skincare focused on comfort, clarity and care for the bikini area." },
+    { id: "facials", page: "/services/dermaplaning", label: "Facials", blurb: "Dermaplaning, peels and one-on-one skin consultations." },
+    { id: "hyperpigmentation", page: "/services/hyperpigmentation-lightening", label: "Hyperpigmentation", blurb: "Lightening treatments for areas of uneven-looking tone. Results vary by person." },
+    { id: "mens-waxing", page: "/services/mens-waxing", label: "Men's Waxing", blurb: "Brazilian waxing for male anatomy, done with the same discretion and care." }
   ],
 
   services: [
     {
       id: "new-brazilian",
+      page: "/services/brazilian-waxing",
       minutes: 40,
       name: "New Brazilian Wax Client",
       categories: ["waxing", "mens-waxing"],
@@ -69,6 +76,7 @@ window.CB = {
     },
     {
       id: "brazilian-3-pack",
+      page: "/packages",
       name: "3 Brazilian Waxes Package",
       categories: ["waxing"],
       purchase: true,               // prepaid package: bought on GlossGenius, not booked in the portal
@@ -91,6 +99,7 @@ window.CB = {
     },
     {
       id: "bring-your-bestie",
+      page: "/packages",
       minutes: 90,
       name: "Bring Your Bestie",
       categories: ["waxing"],
@@ -109,6 +118,7 @@ window.CB = {
     },
     {
       id: "vajacial",
+      page: "/services/vajacial",
       minutes: 60,
       name: "Vajacial",
       categories: ["vajacials"],
@@ -124,6 +134,7 @@ window.CB = {
     },
     {
       id: "dermaplane-pro",
+      page: "/services/dermaplaning",
       minutes: 45,
       name: "Dermaplane Pro Facial",
       categories: ["facials"],
@@ -141,6 +152,7 @@ window.CB = {
     },
     {
       id: "happy-hydration-peel",
+      page: "/services/happy-hydration-peel",
       minutes: 15,
       name: "Happy Hydration Peel (add-on)",
       categories: ["facials"],
@@ -156,6 +168,7 @@ window.CB = {
     },
     {
       id: "skincare-consult",
+      page: "/services/skincare-consultation",
       minutes: 15,
       name: "Skincare Consult",
       categories: ["facials", "hyperpigmentation"],
@@ -170,6 +183,7 @@ window.CB = {
     },
     {
       id: "hyperpigmentation",
+      page: "/services/hyperpigmentation-lightening",
       minutes: 30,
       name: "Hyperpigmentation Lightening",
       categories: ["hyperpigmentation"],
@@ -275,8 +289,21 @@ window.CB = {
     }
   ],
 
-  /* Only add images with written client consent. Leave empty to show the "coming soon" panel. */
+  /*
+   * Client reviews shown in the homepage carousel.
+   * Only add real reviews, copied word for word, with the client's permission to show them.
+   * Leave empty to show links to Google and Yelp reviews instead.
+   */
+  testimonials: [
+    // { quote: "Exact words from the review", name: "First name + last initial", source: "Google", consent: true }
+  ],
+
+  /*
+   * Before & after gallery. Only add images with written client consent.
+   * category: "waxing" | "hyperpigmentation" | "facials" | "vajacials"
+   * Leave empty to show the "coming soon" panel.
+   */
   portfolio: [
-    // { src: "assets/portfolio/example.webp", alt: "Describe the photo", caption: "Treatment, sessions", consent: true }
+    // { src: "/assets/portfolio/example.webp", alt: "Describe the photo", caption: "Treatment, sessions", category: "hyperpigmentation", consent: true }
   ]
 };

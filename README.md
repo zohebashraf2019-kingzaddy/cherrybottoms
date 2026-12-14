@@ -6,20 +6,39 @@ It's a static site with no build step and no framework, so it deploys to Vercel 
 
 ## Structure
 
+It's a static site with no framework and no build step on Vercel. Clean URLs (`/services/vajacial`) come from `cleanUrls` in `vercel.json`.
+
 ```
-index.html            Single-page site: Home, About Diane, Services (Waxing, Vajacials, Facials,
-                      Hyperpigmentation, Men's Waxing), Packages, Portfolio, Skin Journal,
-                      Financing, Reviews, FAQ, Contact
-book.html             Booking portal: service → calendar → time → details → review & pay
-booking.js            Booking portal logic (reads services.js)
-privacy.html          Privacy & Terms (DRAFT: needs owner approval before production)
-services.js           ★ The single editable catalog: prices, durations, deposits, links, promos
-app.js                Renders the catalog, search/filters, table, portfolio, nav, review mode
-style.css             Brand tokens at the top (:root)
-structured-data.json  LocalBusiness JSON-LD template (not loaded until verified)
-vercel.json           Clean URLs, caching and security headers
-assets/               Optimized WebP images, favicon, assets/video/ (muted, audio stripped)
+index.html                 Home
+meet-diane.html            Founder story
+services/index.html        All services + full searchable menu (/services)
+services/*.html            One in-depth page per treatment (/services/brazilian-waxing, …)
+packages.html              Packages & specials, gift card designer (#gift-cards), Cherry financing
+before-after.html          Consent-only results gallery with filters and a lightbox
+client-education.html      Prep and aftercare guides
+faq.html · contact.html    FAQ accordion · map, contact details, "Ask Diane" form
+book.html                  Booking portal (booking.js), unchanged logic
+services.js                ★ The single editable catalog: prices, durations, deposits, links, promos,
+                           testimonials, portfolio
+app.js                     Prices from the catalog, nav, accordions, gallery, carousel, plan builder, review mode
+giftcards.js · contact.js  Gift card designer · questions form
+style.css                  Design tokens at the top (:root): cherry, espresso, champagne, ivory, rose, gold
+assets/fonts/              Self-hosted Cormorant Garamond + DM Sans (OFL)
+tools/build.py, content.py Page generator (not deployed; see below)
+sitemap.xml · robots.txt   Generated
 ```
+
+### Editing page copy
+Page text lives in `tools/content.py`; the shared header, footer and SEO tags live in `tools/build.py`. After editing, run:
+
+```
+python3 tools/build.py
+```
+
+Prices don't need a rebuild: edit `services.js` and every page picks up the new price in the browser (rebuild only to refresh the static fallback text and structured data).
+
+### Photography
+Treatment cards and heroes use art-directed color panels until professional photos are ready. Open any page with `?review=1` to see a note on each panel describing the photo that belongs there. To use a photo, replace the `tone(...)` call in `tools/content.py` with an `<img>`.
 
 ## Editing content
 
@@ -78,7 +97,7 @@ Open the site with **`?review=1`** (for example `https://your-site.vercel.app/?r
 
 ## Content rules followed
 - Booking always goes to GlossGenius and financing to Cherry. The site never simulates appointments or payments.
-- There are no testimonials, only a link to Google reviews. There are no fabricated results.
+- Testimonials only appear if real, consented reviews are added to `testimonials` in `services.js`. Until then the site links to Google and Yelp. There are no fabricated results.
 - Aftercare comes from Diane's own graphics. Benefits are worded realistically, with no medical guarantees.
 - There's no tracking and no analytics. The only form is the "Ask Diane" questions form (`contact.js`), which asks people not to include health details.
 
